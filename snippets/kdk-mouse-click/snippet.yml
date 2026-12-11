@@ -1,0 +1,5 @@
+name: kdk-mouse-click
+append:
+  EXTRA_DTC_OVERLAY_FILE: kdk-mouse-click.overlay
+  # transform / 物理レイアウト / keymap.keymap の末尾にこのモジュールの 2 キーを足す
+  DTS_EXTRA_CPPFLAGS: -DTORABO_TSUKI_LP_KDK_MOUSE_CLICK

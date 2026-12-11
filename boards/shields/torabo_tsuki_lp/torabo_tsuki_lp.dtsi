@@ -2,6 +2,17 @@
 #include <dt-bindings/zmk/matrix_transform.h>
 #include "torabo_tsuki_lp_layouts.dtsi"
 
+/*
+ * 追加のキーを付ける構成で、各 transform の末尾に足すキー。末尾に足すので既存のキー位置番号は変わらない。
+ * KDK マウスクリックモジュール (snippet: kdk-mouse-click) は右の行 5 の 2 キー (右は col-offset = 7)。
+ * map の中に直接書かないのは、tests/harness/layout.py が map の RC(...) をそのまま読むため。
+ */
+#if defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
+#define TORABO_TSUKI_LP_EXTRA_KEYS RC(5,7) RC(5,8)
+#else
+#define TORABO_TSUKI_LP_EXTRA_KEYS
+#endif
+
 / {
     chosen {
         zmk,physical-layout = &physical_layout_l;
@@ -18,6 +29,7 @@
             RC(2,1) RC(2,2) RC(2,3) RC(2,4) RC(2,5)                  RC(2,12) RC(2,11) RC(2,10) RC(2,9) RC(2,8)
             RC(3,1) RC(3,2) RC(3,3) RC(3,4) RC(3,5) RC(3,6) RC(3,13) RC(3,12) RC(3,11) RC(3,10) RC(3,9) RC(3,8)
             RC(4,1) RC(4,2) RC(4,3) RC(4,4) RC(4,5) RC(4,6) RC(4,13) RC(4,12) RC(4,11) RC(4,10) RC(4,9) RC(4,8)
+            TORABO_TSUKI_LP_EXTRA_KEYS
         >;
     };
 
@@ -30,6 +42,7 @@
             RC(2,0) RC(2,1) RC(2,2) RC(2,3) RC(2,4) RC(2,5)                  RC(2,12) RC(2,11) RC(2,10) RC(2,9) RC(2,8) RC(2,7)
             RC(3,0) RC(3,1) RC(3,2) RC(3,3) RC(3,4) RC(3,5) RC(3,6) RC(3,13) RC(3,12) RC(3,11) RC(3,10) RC(3,9) RC(3,8) RC(3,7)
             RC(4,0) RC(4,1) RC(4,2) RC(4,3) RC(4,4) RC(4,5) RC(4,6) RC(4,13) RC(4,12) RC(4,11) RC(4,10) RC(4,9) RC(4,8) RC(4,7)
+            TORABO_TSUKI_LP_EXTRA_KEYS
         >;
     };
 
@@ -43,6 +56,7 @@
             RC(2,0) RC(2,1) RC(2,2) RC(2,3) RC(2,4) RC(2,5) RC(2,6) RC(2,13) RC(2,12) RC(2,11) RC(2,10) RC(2,9) RC(2,8) RC(2,7)
             RC(3,0) RC(3,1) RC(3,2) RC(3,3) RC(3,4) RC(3,5) RC(3,6) RC(3,13) RC(3,12) RC(3,11) RC(3,10) RC(3,9) RC(3,8) RC(3,7)
             RC(4,0) RC(4,1) RC(4,2) RC(4,3) RC(4,4) RC(4,5) RC(4,6) RC(4,13) RC(4,12) RC(4,11) RC(4,10) RC(4,9) RC(4,8) RC(4,7)
+            TORABO_TSUKI_LP_EXTRA_KEYS
         >;
     };
 

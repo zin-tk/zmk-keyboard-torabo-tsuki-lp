@@ -211,5 +211,7 @@ def read_layer_bindings(layer_index: int = 0) -> list[str]:
     layers = re.findall(r"bindings\s*=\s*<(.*?)>\s*;", keymap_node, re.S)
     if layer_index >= len(layers):
         raise LayoutError(f"レイヤ {layer_index} がありません (全 {len(layers)} レイヤ)")
-    tokens = ["&" + token.strip() for token in layers[layer_index].split("&")[1:]]
+    # 追加キー用の #if などのプリプロセッサ行は、直前のバインディングに混ざらないよう除く
+    body = re.sub(r"^\s*#.*$", "", layers[layer_index], flags=re.M)
+    tokens = ["&" + token.strip() for token in body.split("&")[1:]]
     return [" ".join(token.split()) for token in tokens]
