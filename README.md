@@ -39,6 +39,7 @@ Chrome / Edge で USB (Web Serial) または Bluetooth (Web Bluetooth) 接続し
 | --- | --- |
 | `right_central` / `left_peripheral` | 標準構成 (右トラックボール) |
 | `right_central_trackpad` / `left_peripheral_trackpad` | 左に mini トラックパッドを付ける構成 |
+| `right_central_led_extender` / `left_peripheral` | 右に LED エクステンダーと KDK マウスクリックモジュールを付ける構成 |
 | `settings_reset` | 設定消去用 |
 
 `_trackpad` 付きは**左右セットで書き込んでください**。
@@ -55,6 +56,18 @@ Chrome / Edge で USB (Web Serial) または Bluetooth (Web Bluetooth) 接続し
 * Windows (WIN レイヤー = BT1/BT2) のときだけ、さらに `tp_win` の倍率が掛かります (既定は等倍)
 * スクロールの向きは DYA Studio からは変更できません。
   逆なら `snippets/input-trackpad-mini/input-trackpad-mini.overlay` に `v-invert;` を足して再ビルドします
+
+## LED エクステンダーと KDK マウスクリックモジュール
+
+右セントラルの BMP Boost に [BMP Boost LED Extender](https://github.com/sekigon-gonnoc/BLE-Micro-Pro/tree/master/bmp-boost) を付け、
+その FPC に [KDK マウスクリックモジュール](https://github.com/sekigon-gonnoc/kdk-mouse-click-module) をつなぐ構成です。
+
+* 起動時に LED エクステンダーの 3 色 LED が、本体のステータス LED と同じパターン
+  (電池残量に応じて 1〜3 回) で点滅します。アドバタイズ中・接続時の点滅は真似しません
+* マウスクリックモジュールのボタン 1 が左クリック、ボタン 2 が右クリックです (全レイヤ共通)
+* 2 つのボタンはキーとして扱うので、DYA Studio の Keymap タブで割り当てを変えられます
+  (各レイアウトの下中央に表示)。キー位置は末尾に足しているので、既存の割り当てはそのまま残ります
+* FPC ケーブルはモジュールの指定どおり同一面のものを使ってください。逆面ではボタンを正しく読めません
 
 ## PC でのキーマップ確認
 

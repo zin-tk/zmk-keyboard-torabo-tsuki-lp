@@ -24,5 +24,10 @@ include:
     shield: torabo_tsuki_lp_right
     snippet: "studio-rpc-usb-uart split-central input-trackball input-listener input-split-trackpad-listener"
     artifact-name: right_central_trackpad
+  # 標準構成の右に BMP Boost LED Extender と KDK マウスクリックモジュールを付ける構成。左は left_peripheral
+  - board: bmp_boost
+    shield: torabo_tsuki_lp_right
+    snippet: "studio-rpc-usb-uart split-central input-trackball input-listener led-extender kdk-mouse-click"
+    artifact-name: right_central_led_extender
   - board: bmp_boost
     shield: settings_reset
