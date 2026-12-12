@@ -39,6 +39,10 @@
 #define LT_NUM 6
 #define LT_BT 7
 
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+#include <behaviors/hires_dial.dtsi>
+#endif
+
 / {
     /*
      * DYA Studio の Combo タブから編集できるコンボ。
@@ -224,6 +228,21 @@
         };
     };
 
+    /*
+     * 拡張キー (4 方向スイッチ / ダイヤル) は、全ての層の末尾に #if で足す。
+     * ZMK は、キーに割り当てが無い層に当たるとそのキーを無効のまま止め、下の層へ落とさない。
+     * (keymap.c の zmk_keymap_position_state_changed と zmk_behavior_invoke_binding)
+     * そのため &trans も含めて全層に書いておく。拡張キーのフラグが無いビルドでは何も増えない。
+     *
+     * fork 元 (sekigon-gonnoc) のキーマップは 4 層 (layer_0〜layer_3) で、この fork の 9 層とは別物。
+     * 割り当ては内容が近い層に次のとおり対応させた (推測を含む)。
+     *   layer_0 -> layer_mac      4 方向: 縦横スクロール + 中クリック / ダイヤル: 中クリック
+     *   layer_1 -> layer_mouse    同上
+     *   layer_2 -> layer_symbol   4 方向は同じ / ダイヤル: ミュート
+     *   layer_3 -> layer_function 4 方向は同じ / ダイヤル: Radial Controller のボタン
+     * それ以外の層は、4 方向スイッチが &trans を 5 個、ダイヤルが &trans を 1 個。
+     * ファイル末尾のダイヤルの sensor-bindings も、同じ対応で向き先を付け替えてある。
+     */
     keymap {
         compatible = "zmk,keymap";
 
@@ -234,6 +253,11 @@
 &none  &mt1 LCTRL A   &kp S     &kp D     &kp F             &mt1 RCTRL G  &none             &none      &mt1 LCTRL H     &kp J  &kp K      &kp L     &mt1 RCTRL SEMI   &none
 &none  &mt_z LSHIFT Z  &kp X     &kp C     &kp V             &kp B         &kp DEL           &kp BSPC   &mt1 LSHIFT N    &kp M  &kp COMMA  &kp DOT   &mt1 RSHIFT FSLH  &none
 &none  &kp TAB        &kp LGUI  &kp LALT  &lt LT_NUM LANG2  &mo LT_SYM    &mt1 RSHFT LANG1  &kp SPACE  &lt1 LT_FN ENTER  &none  &none      &kp RGUI  &kp ESC           &none
+#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
+&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
+#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+&mkp MCLK
+#endif
             >;
         };
 
@@ -244,6 +268,11 @@
 &none  &trans  &trans  &trans  &trans           &trans      &none                   &none   &trans  &trans  &trans  &trans  &trans  &none
 &none  &trans  &trans  &trans  &trans           &trans      &trans                  &trans  &trans  &trans  &trans  &trans  &trans  &none
 &none  &trans  &trans  &trans  &lt LT_NUM INT5  &mo LT_SYM  &mt1 RSHIFT INT_HENKAN  &trans  &trans  &none   &none   &trans  &trans  &none
+#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
+&trans &trans &trans &trans &trans
+#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+&trans
+#endif
             >;
         };
 
@@ -254,6 +283,11 @@
 &none  &trans  &mkp RCLK  &mkp MCLK  &mkp LCLK  &trans  &none   &none   &trans  &mkp LCLK            &mkp MCLK  &mkp RCLK  &trans  &none
 &none  &trans  &trans     &trans     &trans     &trans  &trans  &trans  &trans  &lt_mkp LT_SCR MCLK  &mo 5      &trans     &trans  &none
 &none  &trans  &trans     &trans     &trans     &trans  &trans  &trans  &trans  &none                &none      &trans     &trans  &none
+#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
+&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
+#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+&mkp MCLK
+#endif
             >;
         };
 
@@ -264,6 +298,11 @@
 &trans  &mt1 LCTRL N1               &kp N2      &kp N3      &kp N4           &mt1 RCTRL N5          &none   &none   &mt1 LCTRL N6           &kp N7          &kp N8      &kp N9      &mt1 RCTRL N0       &none
 &trans  &mt1 LSHIFT JP_BACKQUOTE    &kp MINUS   &kp EQUAL   &kp RIGHT_BRACE  &mt1 RSHIFT JP_EQUAL   &trans  &trans  &mt1 LSHIFT JP_CARET    &kp JP_TILDE    &kp JP_PIPE &kp JP_AT   &mt1 RSHIFT JP_YEN  &none
 &trans  &trans                      &trans      &trans      &trans           &trans                 &trans  &trans  &trans                  &trans          &trans      &trans      &trans              &none
+#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
+&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
+#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+&kp C_MUTE
+#endif
             >;
         };
 
@@ -274,6 +313,11 @@
 &none  &mt1 LCTRL KP_PLUS    &kp KP_MULTIPLY    &kp N4  &kp N5  &mt1 RCTRL N6   &none   &none   &mt1 LCTRL PG_DN   &kp LEFT  &kp DOWN  &kp RIGHT  &mt1 LCTRL SINGLE_QUOTE    &none
 &none  &mt1 LSHIFT KP_EQUAL  &kp KP_ENTER       &kp N1  &kp N2  &mt1 RSHIFT N3  &trans  &trans  &mt1 LSHIFT PG_DN  &mkp MB4  &mkp MB3  &mkp MB5   &mt1 LSHIFT JP_UNDERSCORE  &none
 &none  &trans                &kp KP_DOT         &kp N0  &trans  &trans          &trans  &trans  &trans             &none     &none     &trans     &trans                     &none
+#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
+&trans &trans &trans &trans &trans
+#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+&trans
+#endif
             >;
         };
 
@@ -284,6 +328,11 @@
 &none  &trans  &trans  &trans  &trans  &trans  &none   &none   &trans  &trans  &trans  &trans  &trans  &none
 &none  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &none
 &none  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &none   &none   &trans  &trans  &none
+#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
+&trans &trans &trans &trans &trans
+#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+&trans
+#endif
             >;
         };
 
@@ -294,6 +343,11 @@
 &none  &mt1 LCTRL LG(A)   &none   &none      &none      &kp RCTRL   &none  &none  &kp LCTRL   &none   &kp JP_LBRACKET  &kp JP_RBRACKET  &mt1 RCTRL F11   &none
 &none  &mt1 LSHIFT LG(Z)  &none   &kp LG(C)  &kp LG(V)  &kp RSHIFT  &none  &none  &kp LSHIFT  &none   &kp JP_LBRACE    &kp JP_RBRACE    &mt1 RSHIFT F12  &none
 &none  &trans             &none   &none      &none      &none       &none  &none  &none       &none   &none            &none            &none            &none
+#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
+&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
+#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+&hires_dial_radial_controller_button
+#endif
             >;
         };
 
@@ -304,6 +358,11 @@
 &none  &none  &none  &out OUT_USB    &bt1   &bt BT_SEL 1  &none       &none  &none  &none  &none  &none  &none  &none
 &none  &none  &none  &studio_unlock  &bt2   &bt BT_SEL 2  &bt BT_NXT  &none  &none  &none  &none  &none  &none  &none
 &none  &none  &none  &none           &none  &none         &none       &none  &none  &none  &none  &none  &none  &none
+#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
+&trans &trans &trans &trans &trans
+#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+&trans
+#endif
             >;
         };
 
@@ -314,7 +373,31 @@
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
+&trans &trans &trans &trans &trans
+#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+&trans
+#endif
             >;
         };
     };
 };
+
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+&{/keymap/layer_mac} {
+    sensor-bindings = <&hires_dial_scroll 1 1>;
+};
+
+&{/keymap/layer_mouse} {
+    sensor-bindings = <&hires_dial_scroll 10 1>;
+};
+
+&{/keymap/layer_symbol} {
+    sensor-bindings = <&hires_dial_encoder C_VOL_UP C_VOL_DN>;
+};
+
+&{/keymap/layer_function} {
+    /* Quarter-speed Radial Controller motion: output/input = 1/4. */
+    sensor-bindings = <&hires_dial_radial_controller 4 1>;
+};
+#endif
