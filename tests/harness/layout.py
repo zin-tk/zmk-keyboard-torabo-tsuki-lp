@@ -43,6 +43,66 @@ def _read(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
+_DIRECTIVE = re.compile(r"^[ \t]*#[ \t]*(ifdef|ifndef|if|elif|else|endif)\b(.*)$")
+_DEFINED = re.compile(r"\bdefined\s*(?:\(\s*\w+\s*\)|\s\w+)")
+
+
+def _condition_holds(directive: str, expression: str) -> bool:
+    """標準構成 (拡張キーのフラグが全て未定義) で条件が成り立つか。"""
+    if directive == "ifdef":
+        return False
+    if directive == "ifndef":
+        return True
+    # defined(X) は全て偽。残るのは || && ! と括弧と数字だけのはず。
+    python = _DEFINED.sub("0", expression.split("//")[0].split("/*")[0])
+    if not re.fullmatch(r"[\d\s()!|&]*", python) or not python.strip():
+        raise LayoutError(f"読めない #if の条件です: {expression.strip()!r}")
+    python = python.replace("||", " or ").replace("&&", " and ").replace("!", " not ")
+    return bool(eval(python, {"__builtins__": {}}))  # noqa: S307 (文字種を絞った式のみ)
+
+
+def _strip_conditionals(text: str) -> str:
+    """`#if` の分岐のうち、フラグ無しの標準構成で残る側だけを返す。
+
+    fork 元由来の拡張キー (4 方向スイッチ / ダイヤル) は transform の rows や map、
+    keymap の各層の末尾に `#if` で足される。何も足さない標準構成のテストは
+    その分岐を読んではいけない (全分岐の RC(...) を拾うとキー数が狂う)。
+    """
+    kept: list[str] = []
+    # 各要素: (外側が有効か, いずれかの分岐が既に採られたか, 今の分岐が有効か)
+    stack: list[tuple[bool, bool, bool]] = []
+    for line in text.splitlines():
+        match = _DIRECTIVE.match(line)
+        if not match:
+            if all(active for _, _, active in stack):
+                kept.append(line)
+            continue
+        directive, expression = match.groups()
+        outer = all(active for _, _, active in stack)
+        if directive in ("if", "ifdef", "ifndef"):
+            holds = _condition_holds(directive, expression)
+            stack.append((outer, holds, holds))
+        elif not stack:
+            raise LayoutError(f"対応する #if が無い #{directive} があります")
+        elif directive == "elif":
+            _, taken, _ = stack[-1]
+            holds = not taken and _condition_holds("if", expression)
+            stack[-1] = (outer, taken or holds, holds)
+        elif directive == "else":
+            _, taken, _ = stack[-1]
+            stack[-1] = (outer, True, not taken)
+        else:  # endif
+            stack.pop()
+    if stack:
+        raise LayoutError("#if が閉じていません")
+    return "\n".join(kept)
+
+
+def _read_standard(path: Path) -> str:
+    """標準構成 (拡張キー無し) として読む。"""
+    return _strip_conditionals(_read(path))
+
+
 def _block_of(text: str, start_pattern: str) -> str:
     """`start_pattern` にマッチした直後の `{...}` ブロック本体を返す。"""
     match = re.search(start_pattern, text)
@@ -165,7 +225,7 @@ class Layout:
 
 def load_layout() -> Layout:
     """chosen zmk,physical-layout -> transform を辿って実機の定義を読む。"""
-    dtsi = _read(SHIELD_DTSI)
+    dtsi = _read_standard(SHIELD_DTSI)
 
     chosen = _block_of(dtsi, r"\bchosen\s*\{")
     layout_match = re.search(r"zmk,physical-layout\s*=\s*&(\w+)", chosen)
@@ -192,7 +252,7 @@ def load_layout() -> Layout:
     if not positions:
         raise LayoutError(f"{transform_label} の map が空です")
 
-    right = _read(RIGHT_OVERLAY)
+    right = _read_standard(RIGHT_OVERLAY)
     offset_block = _block_of(right, rf"&{transform_label}\s*\{{")
     col_offset = _int_prop(offset_block, "col-offset")
 
@@ -207,11 +267,9 @@ def load_layout() -> Layout:
 
 def read_layer_bindings(layer_index: int = 0) -> list[str]:
     """config/keymap.keymap から指定レイヤのバインディング一覧を読む(表示用)。"""
-    keymap_node = _block_of(_read(KEYMAP_FILE), r"\bkeymap\s*\{")
+    keymap_node = _block_of(_read_standard(KEYMAP_FILE), r"\bkeymap\s*\{")
     layers = re.findall(r"bindings\s*=\s*<(.*?)>\s*;", keymap_node, re.S)
     if layer_index >= len(layers):
         raise LayoutError(f"レイヤ {layer_index} がありません (全 {len(layers)} レイヤ)")
-    # 追加キー用の #if などのプリプロセッサ行は、直前のバインディングに混ざらないよう除く
-    body = re.sub(r"^\s*#.*$", "", layers[layer_index], flags=re.M)
-    tokens = ["&" + token.strip() for token in body.split("&")[1:]]
+    tokens = ["&" + token.strip() for token in layers[layer_index].split("&")[1:]]
     return [" ".join(token.split()) for token in tokens]

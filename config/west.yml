@@ -37,6 +37,10 @@ manifest:
     - name: zmk-feature-non-lipo-battery-management
       remote: sekigon-gonnoc
       revision: main
+    - name: zmk-driver-kscan-4-direction-switch
+      remote: sekigon-gonnoc
+    - name: zmk-driver-hires-dial
+      remote: sekigon-gonnoc
 
     # --- DYA Studio: コア (他モジュールの依存先) ---
     # 設定の永続化バックエンド。runtime-macro/combo/input-processor が依存する

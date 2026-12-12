@@ -12,7 +12,8 @@
  *
  * 既存のマトリクスと composite で束ね、その 6 行目 (行 5) として扱う。右の transform は
  * col-offset = 7 なので B1 / B2 は RC(5,7) / RC(5,8) になる。キー位置は transform の末尾に
- * 足すので既存のキー位置番号は変わらない (torabo_tsuki_lp.dtsi の TORABO_TSUKI_LP_EXTRA_KEYS)。
+ * 足すので既存のキー位置番号は変わらない (torabo_tsuki_lp.dtsi / torabo_tsuki_lp_layouts.dtsi の
+ * TORABO_TSUKI_LP_KDK_MOUSE_CLICK の枝。このフラグは snippet.yml の DTS_EXTRA_CPPFLAGS で立つ)。
  * 割り当ての初期値は keymap.keymap の各レイヤの末尾で、DYA Studio から変更できる。
  */
 / {
