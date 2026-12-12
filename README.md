@@ -39,6 +39,7 @@ Chrome / Edge で USB (Web Serial) または Bluetooth (Web Bluetooth) 接続し
 | --- | --- |
 | `right_central` / `left_peripheral` | 標準構成 (右トラックボール) |
 | `right_central_trackpad` / `left_peripheral_trackpad` | 左に mini トラックパッドを付ける構成 |
+| `right_central_led_extender` / `left_peripheral` | 右に LED エクステンダーと KDK マウスクリックモジュールを付ける構成 |
 | `settings_reset` | 設定消去用 |
 
 `_trackpad` 付きは**左右セットで書き込んでください**。
@@ -55,6 +56,30 @@ Chrome / Edge で USB (Web Serial) または Bluetooth (Web Bluetooth) 接続し
 * Windows (WIN レイヤー = BT1/BT2) のときだけ、さらに `tp_win` の倍率が掛かります (既定は等倍)
 * スクロールの向きは DYA Studio からは変更できません。
   逆なら `snippets/input-trackpad-mini/input-trackpad-mini.overlay` に `v-invert;` を足して再ビルドします
+
+## LED エクステンダーと KDK マウスクリックモジュール
+
+右セントラルの BMP Boost に [BMP Boost LED Extender](https://github.com/sekigon-gonnoc/BLE-Micro-Pro/tree/master/bmp-boost) を付け、
+その FPC に [KDK マウスクリックモジュール](https://github.com/sekigon-gonnoc/kdk-mouse-click-module) をつなぐ構成です。
+
+* 起動時に LED エクステンダーの 3 色 LED が、電池残量 (2 秒) と接続状態 (1 秒) を順に点滅で示します
+  ([zmk-rgbled-widget](https://github.com/caksoylar/zmk-rgbled-widget))。本体のステータス LED も従来どおり点滅します
+  * LED は赤・黄・緑の 3 灯で、widget の色名 (赤 / 緑 / 青) に `led-plus` が 赤 / 黄 / 緑 の LED を当てています。
+    そのため色名と実際の色は次のようにずれます
+    | widget の色 | 点く LED | 意味 |
+    | --- | --- | --- |
+    | 緑 | 黄 | 電池 80% 以上 |
+    | 黄 (赤 + 緑) | 赤 + 黄 | 電池 20〜80% / 接続待ち (アドバタイズ中) |
+    | 赤 | 赤 | 電池 20% 未満 / 切断 |
+    | 紫 (赤 + 青) | 赤 + 緑 | 電池を取得できない |
+    | 青 | 緑 | 接続済み |
+  * 電池が 5% 以下だと、電池の変化のたびに赤が点滅します
+* マウスクリックモジュールのボタン 1 が左クリック、ボタン 2 が右クリックです (全レイヤ共通)
+* 2 つのボタンはキーとして扱うので、DYA Studio の Keymap タブで割り当てを変えられます
+  (各レイアウトの下中央に表示)。キー位置は末尾に足しているので、既存の割り当てはそのまま残ります
+* FPC ケーブルはモジュールの指定どおり同一面のものを使ってください。逆面ではボタンを正しく読めません
+* ビルドは `led-plus kdk-mouse-click led-extender` の順に snippet を指定します。`led-plus` は FPC の P0.17 / P0.21 を
+  i2c (トラックパッド用) にするため、ボタンと同じピンを使う `kdk-mouse-click` で i2c1 を無効に戻しています (`led-plus` より後に置く)
 
 ## PC でのキーマップ確認
 

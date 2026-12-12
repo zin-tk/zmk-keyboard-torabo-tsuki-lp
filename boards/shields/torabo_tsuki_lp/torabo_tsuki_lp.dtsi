@@ -13,7 +13,7 @@
         compatible = "zmk,matrix-transform";
         columns = <14>;
         rows = <
-#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH) || defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH) || defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL) || defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
             6
 #else
             4
@@ -30,6 +30,9 @@
 #if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
             RC(5,5)
 #endif
+#if defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
+            RC(5,7) RC(5,8)
+#endif
         >;
     };
 
@@ -37,7 +40,7 @@
         compatible = "zmk,matrix-transform";
         columns = <14>;
         rows = <
-#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH) || defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH) || defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL) || defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
             6
 #else
             4
@@ -54,6 +57,9 @@
 #if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
             RC(5,5)
 #endif
+#if defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
+            RC(5,7) RC(5,8)
+#endif
         >;
     };
 
@@ -61,7 +67,7 @@
         compatible = "zmk,matrix-transform";
         columns = <14>;
         rows = <
-#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH) || defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH) || defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL) || defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
             6
 #else
             5
@@ -78,6 +84,9 @@
 #endif
 #if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
             RC(5,5)
+#endif
+#if defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
+            RC(5,7) RC(5,8)
 #endif
         >;
     };

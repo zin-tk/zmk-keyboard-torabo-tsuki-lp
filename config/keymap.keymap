@@ -242,6 +242,10 @@
      *   layer_3 -> layer_function 4 方向は同じ / ダイヤル: Radial Controller のボタン
      * それ以外の層は、4 方向スイッチが &trans を 5 個、ダイヤルが &trans を 1 個。
      * ファイル末尾のダイヤルの sensor-bindings も、同じ対応で向き先を付け替えてある。
+     *
+     * KDK マウスクリックモジュール (snippet: kdk-mouse-click) を付けたビルドは、
+     * 全ての層の末尾に 2 キー (ボタン 1, ボタン 2) が増える。layer_mac が左 / 右クリック、
+     * 他の層は &trans (layer_mac に落ちる)。
      */
     keymap {
         compatible = "zmk,keymap";
@@ -257,6 +261,8 @@
 &msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
 #elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &mkp MCLK
+#elif defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
+&mkp LCLK  &mkp RCLK
 #endif
             >;
         };
@@ -272,6 +278,8 @@
 &trans &trans &trans &trans &trans
 #elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &trans
+#elif defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
+&trans  &trans
 #endif
             >;
         };
@@ -287,6 +295,8 @@
 &msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
 #elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &mkp MCLK
+#elif defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
+&trans  &trans
 #endif
             >;
         };
@@ -302,6 +312,8 @@
 &msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
 #elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &kp C_MUTE
+#elif defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
+&trans  &trans
 #endif
             >;
         };
@@ -317,6 +329,8 @@
 &trans &trans &trans &trans &trans
 #elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &trans
+#elif defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
+&trans  &trans
 #endif
             >;
         };
@@ -332,6 +346,8 @@
 &trans &trans &trans &trans &trans
 #elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &trans
+#elif defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
+&trans  &trans
 #endif
             >;
         };
@@ -347,6 +363,8 @@
 &msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
 #elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &hires_dial_radial_controller_button
+#elif defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
+&trans  &trans
 #endif
             >;
         };
@@ -362,6 +380,8 @@
 &trans &trans &trans &trans &trans
 #elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &trans
+#elif defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
+&trans  &trans
 #endif
             >;
         };
@@ -377,6 +397,8 @@
 &trans &trans &trans &trans &trans
 #elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &trans
+#elif defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
+&trans  &trans
 #endif
             >;
         };

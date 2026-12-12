@@ -6,6 +6,8 @@ manifest:
       url-base: https://github.com/sekigon-gonnoc
     - name: cormoran
       url-base: https://github.com/cormoran
+    - name: caksoylar
+      url-base: https://github.com/caksoylar
   projects:
     # ZMK v0.4 (Zephyr 4.1) + DYA Studio の Custom Studio Protocol 一式。
     # main+custom-studio-protocol に fast-keymap / activity(idle,sleep の実行時変更) /
@@ -41,6 +43,11 @@ manifest:
       remote: sekigon-gonnoc
     - name: zmk-driver-hires-dial
       remote: sekigon-gonnoc
+    # 3 色 LED で電池残量と接続状態を示す (snippet: led-extender)。
+    # main は ZMK main (v0.4 / Zephyr 4.1) 向け。ZMK v0.3 向けは v0.3 の枝
+    - name: zmk-rgbled-widget
+      remote: caksoylar
+      revision: main
 
     # --- DYA Studio: コア (他モジュールの依存先) ---
     # 設定の永続化バックエンド。runtime-macro/combo/input-processor が依存する

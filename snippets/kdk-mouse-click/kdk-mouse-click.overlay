@@ -1,0 +1,76 @@
+/*
+ * KDK マウスクリックモジュール (sekigon-gonnoc/kdk-mouse-click-module) を
+ * BMP Boost LED Extender の FPC (J1) につなぐ。右セントラル専用。
+ *
+ * モジュール側のピンは 2=COM, 4=B1, 5=B2 (他は NC)。指定の同一面 FPC では
+ * 対向するコネクタでピン順が反転するので、J1 側では 5=COM, 3=B1, 2=B2 になるはずだが、
+ * 実機ではボタン 1 / 2 がこの割り当ての逆になったので、列は次のように並べてある (実機で確認済み)。
+ *   J1-5 (CS)   = P0.31 = COM       … 行 (出力)
+ *   J1-2 (SCLK) = P0.17 = ボタン 1  … 列 0
+ *   J1-3 (SDIO) = P0.21 = ボタン 2  … 列 1
+ * COM が GND ではなく IO に来るので、COM を行にした 1 行 x 2 列のマトリクスとして読む。
+ *
+ * 既存のマトリクスと composite で束ね、その 6 行目 (行 5) として扱う。右の transform は
+ * col-offset = 7 なので B1 / B2 は RC(5,7) / RC(5,8) になる。キー位置は transform の末尾に
+ * 足すので既存のキー位置番号は変わらない (torabo_tsuki_lp.dtsi / torabo_tsuki_lp_layouts.dtsi の
+ * TORABO_TSUKI_LP_KDK_MOUSE_CLICK の枝。このフラグは snippet.yml の DTS_EXTRA_CPPFLAGS で立つ)。
+ * 割り当ての初期値は keymap.keymap の各レイヤの末尾で、DYA Studio から変更できる。
+ *
+ * snippet: led-plus は i2c1 を P0.17 / P0.21 で有効にする (J1 のトラックパッド用) が、この 2 本は
+ * ボタンの列と同じピンなので、末尾の &i2c1 で無効に戻す。snippet は led-plus より後に指定すること
+ * (先だと led-plus に上書きされてボタンが効かなくなる)。
+ */
+/ {
+    chosen {
+        zmk,kscan = &kscan_with_kdk_mouse_click;
+    };
+
+    kdk_mouse_click_kscan: kdk_mouse_click_kscan {
+        compatible = "zmk,kscan-gpio-matrix";
+        diode-direction = "row2col";
+
+        row-gpios = <&gpio0 31 GPIO_ACTIVE_HIGH>;
+        col-gpios
+            = <&gpio0 17 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>,
+            <&gpio0 21   (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            ;
+
+        wakeup-source;
+    };
+
+    /*
+     * 物理レイアウトが参照する kscan はこれ 1 つになる。wakeup-source が無いと
+     * 子の kscan のウェイクアップが有効にならず、スリープからキーで復帰できなくなる。
+     */
+    kscan_with_kdk_mouse_click: kscan_with_kdk_mouse_click {
+        compatible = "zmk,kscan-composite";
+        rows = <6>;
+        columns = <7>;
+        wakeup-source;
+
+        matrix {
+            kscan = <&kscan0>;
+        };
+
+        kdk_mouse_click {
+            kscan = <&kdk_mouse_click_kscan>;
+            row-offset = <5>;
+        };
+    };
+};
+
+&physical_layout_s {
+    kscan = <&kscan_with_kdk_mouse_click>;
+};
+
+&physical_layout_m {
+    kscan = <&kscan_with_kdk_mouse_click>;
+};
+
+&physical_layout_l {
+    kscan = <&kscan_with_kdk_mouse_click>;
+};
+
+&i2c1 {
+    status = "disabled";
+};

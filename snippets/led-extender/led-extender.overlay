@@ -1,0 +1,18 @@
+/*
+ * BMP Boost LED Extender (sekigon-gonnoc/BLE-Micro-Pro の bmp-boost/bmp-boost-led-extender)。
+ *
+ * 3 色 LED のノードとエイリアス (led-red / led-green / led-blue) は snippet: led-plus が定義する。
+ * LED はカソード側を BMP Boost の GPIO で引き込んで点ける (680Ω 経由、アクティブロー) が、
+ * 共通アノードは POW (P0.24) につながっているので、P0.24 を High にしないと点かない
+ * (led-plus は P0.24 を駆動しない)。P0.24 は拡張用 FPC (J1) の 6 番 (KDK-Link の VCC) も兼ねる。
+ *
+ * LED の点滅は zmk-rgbled-widget (led-extender.conf で有効にする)。
+ * 使うときは led-plus と一緒に指定する (led-plus が先)。
+ */
+&gpio0 {
+    led_extender_power {
+        gpio-hog;
+        gpios = <24 GPIO_ACTIVE_HIGH>;
+        output-high;
+    };
+};
