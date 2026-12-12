@@ -1,3 +1,4 @@
 name: led-extender
 append:
   EXTRA_DTC_OVERLAY_FILE: led-extender.overlay
+  EXTRA_CONF_FILE: led-extender.conf

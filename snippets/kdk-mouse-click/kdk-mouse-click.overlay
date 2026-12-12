@@ -15,6 +15,10 @@
  * 足すので既存のキー位置番号は変わらない (torabo_tsuki_lp.dtsi / torabo_tsuki_lp_layouts.dtsi の
  * TORABO_TSUKI_LP_KDK_MOUSE_CLICK の枝。このフラグは snippet.yml の DTS_EXTRA_CPPFLAGS で立つ)。
  * 割り当ての初期値は keymap.keymap の各レイヤの末尾で、DYA Studio から変更できる。
+ *
+ * snippet: led-plus は i2c1 を P0.17 / P0.21 で有効にする (J1 のトラックパッド用) が、この 2 本は
+ * ボタンの列と同じピンなので、末尾の &i2c1 で無効に戻す。snippet は led-plus より後に指定すること
+ * (先だと led-plus に上書きされてボタンが効かなくなる)。
  */
 / {
     chosen {
@@ -65,4 +69,8 @@
 
 &physical_layout_l {
     kscan = <&kscan_with_kdk_mouse_click>;
+};
+
+&i2c1 {
+    status = "disabled";
 };
