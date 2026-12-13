@@ -1,0 +1,13 @@
+/*
+ * 4 方向スイッチモジュールを、fork 元の snippet の想定から 180 度回した向きで取り付ける場合の読み替え。
+ * 上と下、左と右を入れ替える (中央の押し込みは変わらない)。
+ *
+ * kscan-4-direction-switch より後に指定すること。
+ */
+&kscan1 {
+    up-gpios = <&gpio0 18 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+    down-gpios = <&gpio0 19 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+    left-gpios = <&gpio0 16 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+    right-gpios = <&gpio0 19 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+                  <&gpio0 18 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+};

@@ -1,0 +1,5 @@
+# 右セントラルに kdk-mouse-click を付けるとき、左ペリフェラルに指定する。
+# キーの並びだけを増やすので、左右でキー位置の番号が揃う (ハードウェアの設定は無い)
+name: kdk-mouse-click-peripheral
+append:
+  DTS_EXTRA_CPPFLAGS: -DTORABO_TSUKI_LP_KDK_MOUSE_CLICK

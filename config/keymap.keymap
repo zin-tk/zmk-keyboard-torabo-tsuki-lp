@@ -246,6 +246,7 @@
      * KDK マウスクリックモジュール (snippet: kdk-mouse-click) を付けたビルドは、
      * 全ての層の末尾に 2 キー (ボタン 1, ボタン 2) が増える。layer_mac が左 / 右クリック、
      * 他の層は &trans (layer_mac に落ちる)。
+     * 4 方向スイッチと併用するときは、KDK の 2 キーが先で、4 方向の 5 キーがその後ろに並ぶ。
      */
     keymap {
         compatible = "zmk,keymap";
@@ -257,12 +258,13 @@
 &none  &mt1 LCTRL A   &kp S     &kp D     &kp F             &mt1 RCTRL G  &none             &none      &mt1 LCTRL H     &kp J  &kp K      &kp L     &mt1 RCTRL SEMI   &none
 &none  &mt_z LSHIFT Z  &kp X     &kp C     &kp V             &kp B         &kp DEL           &kp BSPC   &mt1 LSHIFT N    &kp M  &kp COMMA  &kp DOT   &mt1 RSHIFT FSLH  &none
 &none  &kp TAB        &kp LGUI  &kp LALT  &lt LT_NUM LANG2  &mo LT_SYM    &mt1 RSHFT LANG1  &kp SPACE  &lt1 LT_FN ENTER  &none  &none      &kp RGUI  &kp ESC           &none
+#if defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
+&mkp LCLK  &mkp RCLK
+#endif
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
 &msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
 #elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &mkp MCLK
-#elif defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
-&mkp LCLK  &mkp RCLK
 #endif
             >;
         };
@@ -274,12 +276,13 @@
 &none  &trans  &trans  &trans  &trans           &trans      &none                   &none   &trans  &trans  &trans  &trans  &trans  &none
 &none  &trans  &trans  &trans  &trans           &trans      &trans                  &trans  &trans  &trans  &trans  &trans  &trans  &none
 &none  &trans  &trans  &trans  &lt LT_NUM INT5  &mo LT_SYM  &mt1 RSHIFT INT_HENKAN  &trans  &trans  &none   &none   &trans  &trans  &none
+#if defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
+&trans  &trans
+#endif
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
 &trans &trans &trans &trans &trans
 #elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &trans
-#elif defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
-&trans  &trans
 #endif
             >;
         };
@@ -291,12 +294,13 @@
 &none  &trans  &mkp RCLK  &mkp MCLK  &mkp LCLK  &trans  &none   &none   &trans  &mkp LCLK            &mkp MCLK  &mkp RCLK  &trans  &none
 &none  &trans  &trans     &trans     &trans     &trans  &trans  &trans  &trans  &lt_mkp LT_SCR MCLK  &mo 5      &trans     &trans  &none
 &none  &trans  &trans     &trans     &trans     &trans  &trans  &trans  &trans  &none                &none      &trans     &trans  &none
+#if defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
+&trans  &trans
+#endif
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
 &msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
 #elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &mkp MCLK
-#elif defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
-&trans  &trans
 #endif
             >;
         };
@@ -308,12 +312,13 @@
 &trans  &mt1 LCTRL N1               &kp N2      &kp N3      &kp N4           &mt1 RCTRL N5          &none   &none   &mt1 LCTRL N6           &kp N7          &kp N8      &kp N9      &mt1 RCTRL N0       &none
 &trans  &mt1 LSHIFT JP_BACKQUOTE    &kp MINUS   &kp EQUAL   &kp RIGHT_BRACE  &mt1 RSHIFT JP_EQUAL   &trans  &trans  &mt1 LSHIFT JP_CARET    &kp JP_TILDE    &kp JP_PIPE &kp JP_AT   &mt1 RSHIFT JP_YEN  &none
 &trans  &trans                      &trans      &trans      &trans           &trans                 &trans  &trans  &trans                  &trans          &trans      &trans      &trans              &none
+#if defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
+&trans  &trans
+#endif
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
 &msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
 #elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &kp C_MUTE
-#elif defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
-&trans  &trans
 #endif
             >;
         };
@@ -325,12 +330,13 @@
 &none  &mt1 LCTRL KP_PLUS    &kp KP_MULTIPLY    &kp N4  &kp N5  &mt1 RCTRL N6   &none   &none   &mt1 LCTRL PG_DN   &kp LEFT  &kp DOWN  &kp RIGHT  &mt1 LCTRL SINGLE_QUOTE    &none
 &none  &mt1 LSHIFT KP_EQUAL  &kp KP_ENTER       &kp N1  &kp N2  &mt1 RSHIFT N3  &trans  &trans  &mt1 LSHIFT PG_DN  &mkp MB4  &mkp MB3  &mkp MB5   &mt1 LSHIFT JP_UNDERSCORE  &none
 &none  &trans                &kp KP_DOT         &kp N0  &trans  &trans          &trans  &trans  &trans             &none     &none     &trans     &trans                     &none
+#if defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
+&trans  &trans
+#endif
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
 &trans &trans &trans &trans &trans
 #elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &trans
-#elif defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
-&trans  &trans
 #endif
             >;
         };
@@ -342,12 +348,13 @@
 &none  &trans  &trans  &trans  &trans  &trans  &none   &none   &trans  &trans  &trans  &trans  &trans  &none
 &none  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &none
 &none  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &none   &none   &trans  &trans  &none
+#if defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
+&trans  &trans
+#endif
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
 &trans &trans &trans &trans &trans
 #elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &trans
-#elif defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
-&trans  &trans
 #endif
             >;
         };
@@ -359,12 +366,13 @@
 &none  &mt1 LCTRL LG(A)   &none   &none      &none      &kp RCTRL   &none  &none  &kp LCTRL   &none   &kp JP_LBRACKET  &kp JP_RBRACKET  &mt1 RCTRL F11   &none
 &none  &mt1 LSHIFT LG(Z)  &none   &kp LG(C)  &kp LG(V)  &kp RSHIFT  &none  &none  &kp LSHIFT  &none   &kp JP_LBRACE    &kp JP_RBRACE    &mt1 RSHIFT F12  &none
 &none  &trans             &none   &none      &none      &none       &none  &none  &none       &none   &none            &none            &none            &none
+#if defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
+&trans  &trans
+#endif
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
 &msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
 #elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &hires_dial_radial_controller_button
-#elif defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
-&trans  &trans
 #endif
             >;
         };
@@ -376,12 +384,13 @@
 &none  &none  &none  &out OUT_USB    &bt1   &bt BT_SEL 1  &none       &none  &none  &none  &none  &none  &none  &none
 &none  &none  &none  &studio_unlock  &bt2   &bt BT_SEL 2  &bt BT_NXT  &none  &none  &none  &none  &none  &none  &none
 &none  &none  &none  &none           &none  &none         &none       &none  &none  &none  &none  &none  &none  &none
+#if defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
+&trans  &trans
+#endif
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
 &trans &trans &trans &trans &trans
 #elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &trans
-#elif defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
-&trans  &trans
 #endif
             >;
         };
@@ -393,12 +402,13 @@
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+#if defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
+&trans  &trans
+#endif
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
 &trans &trans &trans &trans &trans
 #elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &trans
-#elif defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
-&trans  &trans
 #endif
             >;
         };
