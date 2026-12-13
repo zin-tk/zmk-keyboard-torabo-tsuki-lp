@@ -1,0 +1,12 @@
+/*
+ * kscan-4-direction-switch の composite を、深いスリープからの復帰元にする。
+ *
+ * fork 元の snippet の composite には wakeup-source が無い。この fork の ZMK (v0.4) の
+ * composite は、自分が wakeup-source でないと子の kscan (キーマトリクスと 4 方向スイッチ) の
+ * 復帰を有効にしないので、そのままでは左側がキーを押してもスリープから起きない。
+ *
+ * kscan-4-direction-switch より後に指定すること。
+ */
+&kscan_4_direction_switch_composite {
+    wakeup-source;
+};

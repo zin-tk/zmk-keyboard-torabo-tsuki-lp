@@ -37,12 +37,24 @@ Chrome / Edge で USB (Web Serial) または Bluetooth (Web Bluetooth) 接続し
 
 | artifact | 用途 |
 | --- | --- |
-| `right_central` / `left_peripheral` | 標準構成 (右トラックボール) |
-| `right_central_trackpad` / `left_peripheral_trackpad` | 左に mini トラックパッドを付ける構成 |
-| `right_central_led_extender` / `left_peripheral` | 右に LED エクステンダーと KDK マウスクリックモジュールを付ける構成 |
+| `right_central_modules` / `left_peripheral_modules` | 普段使う構成。右はトラックボール + KDK マウスクリックモジュール (LED エクステンダー経由)、左は 4 方向スイッチモジュール |
+| `right_central` / `left_peripheral` | 標準構成 (右トラックボール)。モジュールを外した状態の予備 |
 | `settings_reset` | 設定消去用 |
 
-`_trackpad` 付きは**左右セットで書き込んでください**。
+どちらも**左右セットで書き込んでください**。`_modules` と標準構成を左右で混ぜると、モジュールのキーが効きません。
+左の 4 方向スイッチと右の KDK のボタンは、どちらも DYA Studio の Keymap タブで割り当てを変えられます。
+
+## 4 方向スイッチモジュール
+
+左ペリフェラルに [4 方向スイッチモジュール](https://github.com/sekigon-gonnoc/4-direction-switch-module) を、
+トラックパッドと同じ FPC コネクタ (J101) につなぐ構成です。FPC ケーブルは 6 ピン 0.5mm ピッチの同一面です。
+
+* 上下左右と中央の押し込みの 5 キーです
+* fork 元の snippet の向きは、モジュールの FPC コネクタを右下に置いた状態が基準です。この構成は 180 度回して
+  取り付けるので、`kscan-4-direction-switch-rotate180` で上と下、左と右を入れ替えています
+* 初期の割り当ては、`layer_mac` などで上下左右がスクロール、押し込みが中クリックです (`config/keymap.keymap`)
+* ビルドは fork 元の `kscan-4-direction-switch` (左) と `kscan-4-direction-switch-central` (右) の snippet を使います。
+  `kscan-4-direction-switch-wakeup` は、左側がキー入力でスリープから復帰するために足しています
 
 ## トラックパッド
 
@@ -56,6 +68,10 @@ Chrome / Edge で USB (Web Serial) または Bluetooth (Web Bluetooth) 接続し
 * Windows (WIN レイヤー = BT1/BT2) のときだけ、さらに `tp_win` の倍率が掛かります (既定は等倍)
 * スクロールの向きは DYA Studio からは変更できません。
   逆なら `snippets/input-trackpad-mini/input-trackpad-mini.overlay` に `v-invert;` を足して再ビルドします
+
+`build.yaml` には含めていません。使うときは、左に `studio-rpc-usb-uart input-trackpad-mini input-split`、
+右に `studio-rpc-usb-uart split-central input-trackball input-listener input-split-trackpad-listener` の
+ビルドを足します (左右セット)。
 
 ## LED エクステンダーと KDK マウスクリックモジュール
 
@@ -76,7 +92,7 @@ Chrome / Edge で USB (Web Serial) または Bluetooth (Web Bluetooth) 接続し
   * 電池が 5% 以下だと、電池の変化のたびに赤が点滅します
 * マウスクリックモジュールのボタン 1 が左クリック、ボタン 2 が右クリックです (全レイヤ共通)
 * 2 つのボタンはキーとして扱うので、DYA Studio の Keymap タブで割り当てを変えられます
-  (各レイアウトの下中央に表示)。キー位置は末尾に足しているので、既存の割り当てはそのまま残ります
+  (各レイアウトの下側に表示)。キー位置は末尾に足しているので、既存の割り当てはそのまま残ります
 * FPC ケーブルはモジュールの指定どおり同一面のものを使ってください。逆面ではボタンを正しく読めません
 * ビルドは `led-plus kdk-mouse-click led-extender` の順に snippet を指定します。`led-plus` は FPC の P0.17 / P0.21 を
   i2c (トラックパッド用) にするため、ボタンと同じピンを使う `kdk-mouse-click` で i2c1 を無効に戻しています (`led-plus` より後に置く)
