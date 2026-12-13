@@ -239,14 +239,14 @@
      *   layer_0 -> layer_mac      4 方向: 縦横スクロール + 中クリック / ダイヤル: 中クリック
      *   layer_1 -> layer_mouse    同上
      *   layer_2 -> layer_symbol   4 方向は同じ / ダイヤル: ミュート
-     *   layer_3 -> layer_function 4 方向は同じ / ダイヤル: Radial Controller のボタン
+     *   layer_3 -> layer_function 4 方向は同じ / ダイヤル: &trans (Radial Controller は使わない)
      * それ以外の層は、4 方向スイッチが &trans を 5 個、ダイヤルが &trans を 1 個。
-     * ファイル末尾のダイヤルの sensor-bindings も、同じ対応で向き先を付け替えてある。
+     * ダイヤルの回転の割り当ては、ファイル末尾の sensor-bindings。
      *
      * KDK マウスクリックモジュール (snippet: kdk-mouse-click) を付けたビルドは、
      * 全ての層の末尾に 2 キー (ボタン 1, ボタン 2) が増える。layer_mac が左 / 右クリック、
      * 他の層は &trans (layer_mac に落ちる)。
-     * 4 方向スイッチと併用するときは、KDK の 2 キーが先で、4 方向の 5 キーがその後ろに並ぶ。
+     * 併用するときは KDK の 2 キー、4 方向の 5 キー、ダイヤルの 1 キーの順に並ぶ。
      */
     keymap {
         compatible = "zmk,keymap";
@@ -263,7 +263,8 @@
 #endif
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
 &msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
-#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+#endif
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &mkp MCLK
 #endif
             >;
@@ -281,7 +282,8 @@
 #endif
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
 &trans &trans &trans &trans &trans
-#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+#endif
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &trans
 #endif
             >;
@@ -299,7 +301,8 @@
 #endif
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
 &msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
-#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+#endif
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &mkp MCLK
 #endif
             >;
@@ -317,7 +320,8 @@
 #endif
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
 &msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
-#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+#endif
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &kp C_MUTE
 #endif
             >;
@@ -335,7 +339,8 @@
 #endif
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
 &trans &trans &trans &trans &trans
-#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+#endif
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &trans
 #endif
             >;
@@ -353,7 +358,8 @@
 #endif
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
 &trans &trans &trans &trans &trans
-#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+#endif
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &trans
 #endif
             >;
@@ -371,8 +377,9 @@
 #endif
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
 &msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
-#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
-&hires_dial_radial_controller_button
+#endif
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+&trans
 #endif
             >;
         };
@@ -389,7 +396,8 @@
 #endif
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
 &trans &trans &trans &trans &trans
-#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+#endif
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &trans
 #endif
             >;
@@ -407,7 +415,8 @@
 #endif
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
 &trans &trans &trans &trans &trans
-#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+#endif
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &trans
 #endif
             >;
@@ -416,12 +425,18 @@
 };
 
 #if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+/*
+ * ダイヤルの回転。割り当ての無い層は下の層の割り当てになる。
+ * hires_dial_scroll の引数は <入力カウント 出力>。1 回転は 1275 カウント。
+ * macOS は滑らかなスクロールに対応せず 1:1 では速すぎるので、64 カウントで 1 ノッチ (1 回転 約 20 ノッチ)。
+ * Windows は layer_win で 1:1 の滑らかなスクロールにする。
+ */
 &{/keymap/layer_mac} {
-    sensor-bindings = <&hires_dial_scroll 1 1>;
+    sensor-bindings = <&hires_dial_scroll 64 1>;
 };
 
-&{/keymap/layer_mouse} {
-    sensor-bindings = <&hires_dial_scroll 10 1>;
+&{/keymap/layer_win} {
+    sensor-bindings = <&hires_dial_scroll 1 1>;
 };
 
 &{/keymap/layer_symbol} {
@@ -429,7 +444,6 @@
 };
 
 &{/keymap/layer_function} {
-    /* Quarter-speed Radial Controller motion: output/input = 1/4. */
-    sensor-bindings = <&hires_dial_radial_controller 4 1>;
+    sensor-bindings = <&hires_dial_hscroll 64 1>;
 };
 #endif

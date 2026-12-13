@@ -1,0 +1,73 @@
+/*
+ * 高分解能ダイヤルモジュール (sekigon-gonnoc/hires-dial-module) を、左ペリフェラルの
+ * BMP Boost LED Extender の FPC (J1) につなぐ。
+ * 本体の J101 につなぐ fork 元の snippet: input-hires-dial とはピンが違う。
+ *
+ * 同一電極面の FPC ではピン順が反転するので、対応は次のとおり。
+ *   モジュール 1 VCC    - J1 6  P0.24
+ *   モジュール 2 MOTION - J1 5  P0.31
+ *   モジュール 3 PUSH   - J1 4  P0.29
+ *   モジュール 4 SCL    - J1 3  P0.21
+ *   モジュール 5 SDA    - J1 2  P0.17
+ *   モジュール 6 GND    - J1 1  GND
+ * I2C は led-plus が P0.17 / P0.21 に割り当てる i2c1 を使う。
+ *
+ * led-plus、led-extender、kscan-4-direction-switch と一緒に指定すること。
+ * 押し込みは 4 方向スイッチの composite に足し、RC(5,5) にする。
+ */
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/gpio/nordic-nrf-gpio.h>
+
+/ {
+    hires_dial_button_kscan: hires_dial_button_kscan {
+        compatible = "zmk,kscan-gpio-direct";
+        input-gpios = <&gpio0 29 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+        wakeup-source;
+    };
+
+    sensors {
+        compatible = "zmk,keymap-sensors";
+        sensors = <&hires_dial>;
+        triggers-per-rotation = <20>;
+    };
+};
+
+&kscan_4_direction_switch_composite {
+    dial-button {
+        kscan = <&hires_dial_button_kscan>;
+        row-offset = <5>;
+        col-offset = <5>;
+    };
+};
+
+&i2c1 {
+    hires_dial: hires_dial@75 {
+        status = "okay";
+        compatible = "sekigon,hires-dial";
+        reg = <0x75>;
+        res-cpi = <1275>;
+        counts-per-revolution = <1275>;
+        motion-read-interval-ms = <8>;
+        motion-gpios = <&gpio0 31 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+        power-gpios = <&gpio0 24 (GPIO_ACTIVE_HIGH | NRF_GPIO_DRIVE_H0H1)>;
+        sleep1-enable;
+        sleep2-enable;
+    };
+};
+
+/* ペリフェラルでは動かないが、キーマップが参照するノードなので sensor を指す必要がある */
+&hires_dial_encoder {
+    sensor = <&hires_dial>;
+};
+
+&hires_dial_scroll {
+    sensor = <&hires_dial>;
+};
+
+&hires_dial_hscroll {
+    sensor = <&hires_dial>;
+};
+
+&hires_dial_radial_controller {
+    sensor = <&hires_dial>;
+};

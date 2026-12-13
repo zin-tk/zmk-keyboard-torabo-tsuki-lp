@@ -37,12 +37,12 @@ Chrome / Edge で USB (Web Serial) または Bluetooth (Web Bluetooth) 接続し
 
 | artifact | 用途 |
 | --- | --- |
-| `right_central_modules` / `left_peripheral_modules` | 普段使う構成。右はトラックボール + KDK マウスクリックモジュール (LED エクステンダー経由)、左は 4 方向スイッチモジュール |
+| `right_central_modules` / `left_peripheral_modules` | 普段使う構成。右はトラックボール + KDK マウスクリックモジュール (LED エクステンダー経由)、左は 4 方向スイッチモジュール + 高分解能ダイヤルモジュール (LED エクステンダー経由) |
 | `right_central` / `left_peripheral` | 標準構成 (右トラックボール)。モジュールを外した状態の予備 |
 | `settings_reset` | 設定消去用 |
 
 どちらも**左右セットで書き込んでください**。`_modules` と標準構成を左右で混ぜると、モジュールのキーが効きません。
-左の 4 方向スイッチと右の KDK のボタンは、どちらも DYA Studio の Keymap タブで割り当てを変えられます。
+左の 4 方向スイッチとダイヤルの押し込み、右の KDK のボタンは、DYA Studio の Keymap タブで割り当てを変えられます。
 
 ## 4 方向スイッチモジュール
 
@@ -55,6 +55,30 @@ Chrome / Edge で USB (Web Serial) または Bluetooth (Web Bluetooth) 接続し
 * 初期の割り当ては、`layer_mac` などで上下左右がスクロール、押し込みが中クリックです (`config/keymap.keymap`)
 * ビルドは fork 元の `kscan-4-direction-switch` (左) と `kscan-4-direction-switch-central` (右) の snippet を使います。
   `kscan-4-direction-switch-wakeup` は、左側がキー入力でスリープから復帰するために足しています
+
+## 高分解能ダイヤルモジュール
+
+左ペリフェラルの BMP Boost に LED エクステンダーを付け、その FPC に
+[高分解能ダイヤルモジュール](https://github.com/sekigon-gonnoc/hires-dial-module) をつなぐ構成です。
+FPC ケーブルは 6 ピン 0.5mm ピッチの同一面です。4 方向スイッチモジュールと一緒に使います。
+LED エクステンダーの 3 色 LED は、右側と同じように左側の電池残量と接続状態を示します。
+
+| 層 | 回すと | 1 回転あたり |
+| --- | --- | --- |
+| `layer_mac` | 縦スクロール | 約 20 ノッチ |
+| `layer_win` | 縦スクロール (滑らか) | 1275 カウントをそのまま |
+| `layer_symbol` | 音量 | 20 ステップ |
+| `layer_function` | 横スクロール | 約 20 ノッチ |
+
+* その他の層は、下の層の割り当てになります
+* 回転の割り当ては DYA Studio では変えられません。`config/keymap.keymap` の末尾の `sensor-bindings` を
+  直して再ビルドします。押し込みは `layer_mac` などで中クリックで、DYA Studio で変えられます
+* macOS は滑らかなスクロールに対応しないので、`layer_mac` は間引いています
+* Windows の Radial Controller (Surface Dial) 機能は使いません。ドライバのこの部分が ZMK v0.3 向けで、
+  この fork の ZMK ではビルドできないためです (`split-input-hires-dial-no-radial`)
+* ビルドは、左に `led-plus led-extender hires-dial-led-extender`、右に
+  `split-input-hires-dial split-input-hires-dial-no-radial` を足します。fork 元の `input-hires-dial` は
+  本体の J101 につなぐ構成で、4 方向スイッチとピンが重なるので使いません
 
 ## トラックパッド
 
