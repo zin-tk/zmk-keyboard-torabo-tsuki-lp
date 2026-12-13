@@ -8,17 +8,19 @@ include:
   #   snippet: studio-rpc-usb-uart
   #   artifact-name: torabo_tsuki_lp_right_peripheral
   # 普段使う構成。右 = トラックボール + LED エクステンダー経由の KDK マウスクリックモジュール、
-  # 左 = 4 方向スイッチモジュール (後で高分解能ダイヤルモジュールを追加する予定)。左右セットで書き込むこと。
-  # キー位置の番号を左右で揃えるため、左に kdk-mouse-click-peripheral、右に kscan-4-direction-switch-central を付ける。
+  # 左 = 4 方向スイッチモジュール + LED エクステンダー経由の高分解能ダイヤルモジュール。左右セットで書き込むこと。
+  # キー位置の番号を左右で揃えるため、左に kdk-mouse-click-peripheral、右に kscan-4-direction-switch-central と
+  # split-input-hires-dial を付ける。
   # 左の 4 方向スイッチは 180 度回して付けるので kscan-4-direction-switch-rotate180 で読み替える。
-  # snippet の順序: wakeup と rotate180 は kscan-4-direction-switch の後、kdk-mouse-click は led-plus の後
+  # snippet の順序: wakeup と rotate180 は kscan-4-direction-switch の後、kdk-mouse-click は led-plus の後、
+  # split-input-hires-dial-no-radial は split-input-hires-dial の後
   - board: bmp_boost
     shield: torabo_tsuki_lp_left
-    snippet: "studio-rpc-usb-uart kscan-4-direction-switch kscan-4-direction-switch-wakeup kscan-4-direction-switch-rotate180 kdk-mouse-click-peripheral"
+    snippet: "studio-rpc-usb-uart kscan-4-direction-switch kscan-4-direction-switch-wakeup kscan-4-direction-switch-rotate180 kdk-mouse-click-peripheral led-plus led-extender hires-dial-led-extender"
     artifact-name: left_peripheral_modules
   - board: bmp_boost
     shield: torabo_tsuki_lp_right
-    snippet: "studio-rpc-usb-uart split-central input-trackball input-listener led-plus kdk-mouse-click led-extender kscan-4-direction-switch-central"
+    snippet: "studio-rpc-usb-uart split-central input-trackball input-listener led-plus kdk-mouse-click led-extender kscan-4-direction-switch-central split-input-hires-dial split-input-hires-dial-no-radial"
     artifact-name: right_central_modules
   # モジュールを外した状態の予備 (標準構成)。左右セットで書き込むこと
   - board: bmp_boost

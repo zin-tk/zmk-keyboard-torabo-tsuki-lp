@@ -1,0 +1,5 @@
+name: hires-dial-led-extender
+append:
+  EXTRA_DTC_OVERLAY_FILE: hires-dial-led-extender.overlay
+  EXTRA_CONF_FILE: hires-dial-led-extender.conf
+  DTS_EXTRA_CPPFLAGS: -DTORABO_TSUKI_LP_INPUT_HIRES_DIAL

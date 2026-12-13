@@ -1,0 +1,3 @@
+name: split-input-hires-dial-no-radial
+append:
+  EXTRA_CONF_FILE: split-input-hires-dial-no-radial.conf
