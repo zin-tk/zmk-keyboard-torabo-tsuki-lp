@@ -1,0 +1,36 @@
+/*
+ * 左の高分解能ダイヤルのスクロール (縦・横) の向きと速さを、セントラル側で調整する。
+ * 向きは fork 元の逆にしている。速さは DYA Studio の Trackball タブ ("dial") から
+ * 実行時に変えられる。音量などキーを送る割り当てには効かない。
+ *
+ * split-input-hires-dial より後に指定すること。
+ */
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+
+/ {
+    /*
+     * キーマップの hires_dial_scroll の比率を掛けた後の値に、さらに掛ける。
+     * 1/1 では速すぎたので初期値は 1/2。
+     */
+    dial_scroll_runtime_input_processor: dial_scroll_runtime_input_processor {
+        compatible = "zmk,input-processor-runtime";
+        processor-label = "dial";
+        type = <INPUT_EV_REL>;
+        x-codes = <INPUT_REL_HWHEEL>;
+        y-codes = <INPUT_REL_WHEEL>;
+        scale-multiplier = <1>;
+        scale-divisor = <2>;
+        x-invert;
+        y-invert;
+        track-remainders;
+        #input-processor-cells = <0>;
+    };
+};
+
+&{/hires_dial_scroll_listener} {
+    input-processors = <&dial_scroll_runtime_input_processor>;
+};
+
+&{/hires_dial_hscroll_listener} {
+    input-processors = <&dial_scroll_runtime_input_processor>;
+};
