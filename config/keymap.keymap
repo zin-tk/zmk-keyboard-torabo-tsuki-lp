@@ -57,7 +57,7 @@
             slot = <0>;
             display-name = "BT Clear";
             bindings = <&bt BT_CLR>;
-            key-positions = <28 29>;
+            key-positions = <4 5>;
             layers = <LT_MOUSE>;
         };
 
@@ -65,7 +65,7 @@
             slot = <1>;
             display-name = "Mouse L";
             bindings = <&mkp LCLK>;
-            key-positions = <28 29>;
+            key-positions = <33 34>;
             layers = <0 1>;
             require-prior-idle-ms = <200>;
         };
@@ -74,16 +74,14 @@
             slot = <2>;
             display-name = "Mouse R";
             bindings = <&mkp RCLK>;
-            key-positions = <17 18>;
+            key-positions = <34 35>;
             layers = <0 1>;
             require-prior-idle-ms = <200>;
         };
 
         scroll {
-            slot = <3>;
-            display-name = "Scroll";
             bindings = <&lt_mkp LT_SCR MCLK>;
-            key-positions = <28 17>;
+            key-positions = <20 21>;
             layers = <0 1>;
             require-prior-idle-ms = <200>;
         };
@@ -92,7 +90,7 @@
             slot = <4>;
             display-name = "Mouse M";
             bindings = <&mkp MCLK>;
-            key-positions = <29 30>;
+            key-positions = <20 21>;
             layers = <0 1>;
             require-prior-idle-ms = <200>;
         };
@@ -124,7 +122,7 @@
             slot = <8>;
             display-name = "BT Layer";
             bindings = <&mo LT_BT>;
-            key-positions = <36 39>;
+            key-positions = <43 46>;
             layers = <0 1>;
         };
     };
@@ -253,11 +251,11 @@
 
         layer_mac {
             bindings = <
-&none  &none          &none     &none     &none             &none                                      &none            &none  &none      &none     &none             &none
-&none  &kp Q          &kp W     &kp E     &kp R             &kp T                                      &kp Y            &kp U  &kp I      &kp O     &kp P             &none
-&none  &mt1 LCTRL A   &kp S     &kp D     &kp F             &mt1 RCTRL G  &none             &none      &mt1 LCTRL H     &kp J  &kp K      &kp L     &mt1 RCTRL SEMI   &none
-&none  &mt_z LSHIFT Z  &kp X     &kp C     &kp V             &kp B         &kp DEL           &kp BSPC   &mt1 LSHIFT N    &kp M  &kp COMMA  &kp DOT   &mt1 RSHIFT FSLH  &none
-&none  &kp TAB        &kp LGUI  &kp LALT  &lt LT_NUM LANG2  &mo LT_SYM    &mt1 RSHFT LANG1  &kp SPACE  &lt1 LT_FN ENTER  &none  &none      &kp RGUI  &kp ESC           &none
+                &none       &none       &none     &none     &none             &none                                     &none           &none               &none       &none     &none     &none
+                &kp TAB     &kp Q       &kp W     &kp E     &kp R             &kp T                                     &kp Y           &kp U               &kp I       &kp O     &kp P     &kp MINUS
+                &kp LCTRL   &kp A       &kp S     &kp D     &kp F             &mt1 RCTRL G  &none             &none     &mt1 LCTRL H    &kp J               &kp K       &kp L     &kp SEMI  &kp RCTRL
+                &kp LSHIFT  &kp Z       &kp X     &kp C     &kp V             &kp B         &kp DEL           &kp BSPC  &mt1 LSHIFT N   &kp M               &kp COMMA   &kp DOT   &kp UP    &mt1 RSHIFT FSLH
+                &kp ESC     &kp LGUI    &kp LALT  &kp LALT  &lt LT_NUM LANG2  &mo LT_SYM    &mt1 RSHFT LANG1  &kp SPACE &kp SPACE       &lt1 LT_FN ENTER    &kp BSPC    &kp LEFT  &kp DOWN  &kp RIGHT
 #if defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
 &mkp LCLK  &mkp RCLK
 #endif
@@ -267,16 +265,16 @@
 #if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &mkp MCLK
 #endif
-            >;
+             >;
         };
 
         layer_win {
             bindings = <
-&none  &none   &none   &none   &none            &none                                       &none   &none   &none   &none   &none   &none
-&none  &trans  &trans  &trans  &trans           &trans                                      &trans  &trans  &trans  &trans  &trans  &none
-&none  &trans  &trans  &trans  &trans           &trans      &none                   &none   &trans  &trans  &trans  &trans  &trans  &none
-&none  &trans  &trans  &trans  &trans           &trans      &trans                  &trans  &trans  &trans  &trans  &trans  &trans  &none
-&none  &trans  &trans  &trans  &lt LT_NUM INT5  &mo LT_SYM  &mt1 RSHIFT INT_HENKAN  &trans  &trans  &none   &none   &trans  &trans  &none
+                &trans  &trans  &trans  &trans  &trans      &trans                              &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans      &trans                              &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans      &trans  &trans              &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &lt1 6 INT5 &mo 3   &mt1 RSHIFT INT4    &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans      &trans  &trans              &trans  &none   &none   &none   &none   &none   &none
 #if defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
 &trans  &trans
 #endif
@@ -286,54 +284,53 @@
 #if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &trans
 #endif
-            >;
+              >;
         };
 
         layer_mouse {
             bindings = <
-&none  &none   &none      &none      &none      &none                   &none   &none                &none      &none      &none   &none
-&none  &trans  &trans     &trans     &trans     &trans                  &trans  &trans               &trans     &trans     &trans  &none
-&none  &trans  &mkp RCLK  &mkp MCLK  &mkp LCLK  &trans  &none   &none   &trans  &mkp LCLK            &mkp MCLK  &mkp RCLK  &trans  &none
-&none  &trans  &trans     &trans     &trans     &trans  &trans  &trans  &trans  &lt_mkp LT_SCR MCLK  &mo 5      &trans     &trans  &none
-&none  &trans  &trans     &trans     &trans     &trans  &trans  &trans  &trans  &none                &none      &trans     &trans  &none
+                &trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans    &none   &none   &none   &none   &none   &none
 #if defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
 &trans  &trans
 #endif
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
-&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
+&trans &trans &trans &trans &trans
 #endif
 #if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
-&mkp MCLK
-#endif
-            >;
+&trans
+#endif             >;
         };
 
         layer_symbol {
             bindings = <
-&none   &none                       &none       &none       &none            &none                                  &none                   &none           &none       &none       &none               &none
-&trans  &kp LS(N1)                  &kp LS(N2)  &kp LS(N3)  &kp LS(N4)       &kp LS(N5)                             &kp LS(N6)              &kp LS(N7)      &kp LS(N8)  &kp LS(N9)  &kp MINUS           &none
-&trans  &mt1 LCTRL N1               &kp N2      &kp N3      &kp N4           &mt1 RCTRL N5          &none   &none   &mt1 LCTRL N6           &kp N7          &kp N8      &kp N9      &mt1 RCTRL N0       &none
-&trans  &mt1 LSHIFT JP_BACKQUOTE    &kp MINUS   &kp EQUAL   &kp RIGHT_BRACE  &mt1 RSHIFT JP_EQUAL   &trans  &trans  &mt1 LSHIFT JP_CARET    &kp JP_TILDE    &kp JP_PIPE &kp JP_AT   &mt1 RSHIFT JP_YEN  &none
-&trans  &trans                      &trans      &trans      &trans           &trans                 &trans  &trans  &trans                  &trans          &trans      &trans      &trans              &none
+                &trans  &trans                  &trans      &trans      &trans                  &trans                                  &trans              &trans          &trans          &trans              &trans      &trans
+                &trans  &kp LS(N1)              &kp LS(N2)  &kp LS(N3)  &kp LS(N4)              &kp LS(N5)                              &kp LS(N6)          &kp LS(N7)      &kp LS(N8)      &kp LS(N9)          &kp LS(N0)  &kp LS(MINUS)
+                &trans  &kp N1                  &kp N2      &kp N3      &kp N4                  &mt1 RCTRL N5           &trans  &trans  &mt1 LCTRL N6       &kp N7          &kp N8          &kp N9              &kp N0      &trans
+                &trans  &kp LS(LEFT_BRACKET)    &kp MINUS   &kp EQUAL   &kp LS(RIGHT_BRACKET)   &mt1 RSHIFT LS(MINUS)   &trans  &trans  &mt1 LSHIFT EQUAL   &kp LS(EQUAL)   &kp LS(JP_YEN)  &kp LEFT_BRACKET    &trans      &mt1 RSHIFT JP_YEN
+                &trans  &trans                  &trans      &trans      &trans                  &trans                  &trans  &trans  &trans              &trans          &trans          &trans              &trans      &trans
 #if defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
 &trans  &trans
 #endif
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
-&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
+&trans &trans &trans &trans &trans
 #endif
 #if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
-&kp C_MUTE
+&trans
 #endif
-            >;
+              >;
         };
 
         layer_3 {
             bindings = <
-&none  &none                 &none              &none   &none   &none                           &none              &none     &none     &none      &none                      &none
-&none  &kp KP_MINUS          &kp KP_DIVIDE      &kp N7  &kp N8  &kp N9                          &kp PG_UP          &kp HOME  &kp UP    &kp END    &kp MINUS                  &none
-&none  &mt1 LCTRL KP_PLUS    &kp KP_MULTIPLY    &kp N4  &kp N5  &mt1 RCTRL N6   &none   &none   &mt1 LCTRL PG_DN   &kp LEFT  &kp DOWN  &kp RIGHT  &mt1 LCTRL SINGLE_QUOTE    &none
-&none  &mt1 LSHIFT KP_EQUAL  &kp KP_ENTER       &kp N1  &kp N2  &mt1 RSHIFT N3  &trans  &trans  &mt1 LSHIFT PG_DN  &mkp MB4  &mkp MB3  &mkp MB5   &mt1 LSHIFT JP_UNDERSCORE  &none
-&none  &trans                &kp KP_DOT         &kp N0  &trans  &trans          &trans  &trans  &trans             &none     &none     &trans     &trans                     &none
+                &trans  &trans        &trans            &trans  &trans  &trans                  &trans              &trans      &trans      &trans      &trans              &trans
+                &trans  &kp KP_MINUS  &kp KP_DIVIDE     &kp N7  &kp N8  &kp N9                  &kp PG_UP           &kp HOME    &kp UP      &kp END     &kp MINUS           &trans
+                &trans  &kp KP_PLUS   &kp KP_MULTIPLY   &kp N4  &kp N5  &kp N6  &trans  &trans  &mt1 LCTRL PG_DN    &kp LEFT    &kp DOWN    &kp RIGHT   &kp SINGLE_QUOTE    &trans
+                &trans  &kp KP_EQUAL  &kp KP_ENTER      &kp N1  &kp N2  &kp N3  &trans  &kp DEL &mt1 LSHIFT PG_DN   &mkp MB4    &mkp MCLK   &mkp MB5    &trans              &kp LS(INT1)
+                &trans  &trans        &kp KP_DOT        &kp N0  &trans  &trans  &trans  &trans  &trans              &trans      &kp DEL     &trans      &trans              &trans
 #if defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
 &trans  &trans
 #endif
@@ -343,16 +340,16 @@
 #if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &trans
 #endif
-            >;
+              >;
         };
 
         layer_scroll {
             bindings = <
-&none  &none   &none   &none   &none   &none                   &none   &none   &none   &none   &none   &none
-&none  &trans  &trans  &trans  &trans  &trans                  &trans  &trans  &trans  &trans  &trans  &none
-&none  &trans  &trans  &trans  &trans  &trans  &none   &none   &trans  &trans  &trans  &trans  &trans  &none
-&none  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &none
-&none  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &none   &none   &trans  &trans  &none
+                &trans  &trans  &trans  &trans  &trans  &trans                  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans                  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &none  &none  &none  &none  &none  &none
 #if defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
 &trans  &trans
 #endif
@@ -362,35 +359,16 @@
 #if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &trans
 #endif
-            >;
+              >;
         };
 
         layer_function {
             bindings = <
-&none  &none              &none   &none      &none      &none                     &none       &none   &none            &none            &none            &none
-&none  &kp F1             &kp F2  &kp F3     &kp F4     &kp F5                    &kp F6      &kp F7  &kp F8           &kp F9           &kp F10          &none
-&none  &mt1 LCTRL LG(A)   &none   &none      &none      &kp RCTRL   &none  &none  &kp LCTRL   &none   &kp JP_LBRACKET  &kp JP_RBRACKET  &mt1 RCTRL F11   &none
-&none  &mt1 LSHIFT LG(Z)  &none   &kp LG(C)  &kp LG(V)  &kp RSHIFT  &none  &none  &kp LSHIFT  &none   &kp JP_LBRACE    &kp JP_RBRACE    &mt1 RSHIFT F12  &none
-&none  &trans             &none   &none      &none      &none       &none  &none  &none       &none   &none            &none            &none            &none
-#if defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
-&trans  &trans
-#endif
-#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
-&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
-#endif
-#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
-&trans
-#endif
-            >;
-        };
-
-        layer_BT {
-            bindings = <
-&none  &none  &none  &none           &none  &none                            &none  &none  &none  &none  &none  &none
-&none  &none  &none  &out OUT_BLE    &bt0   &bt BT_SEL 0                     &none  &none  &none  &none  &none  &none
-&none  &none  &none  &out OUT_USB    &bt1   &bt BT_SEL 1  &none       &none  &none  &none  &none  &none  &none  &none
-&none  &none  &none  &studio_unlock  &bt2   &bt BT_SEL 2  &bt BT_NXT  &none  &none  &none  &none  &none  &none  &none
-&none  &none  &none  &none           &none  &none         &none       &none  &none  &none  &none  &none  &none  &none
+                &trans  &trans      &trans  &trans      &trans      &trans                          &trans      &trans  &trans                  &trans              &trans  &trans
+                &none   &kp F1      &kp F2  &kp F3      &kp F4      &kp F5                          &kp F6      &kp F7  &kp F8                  &kp F9              &kp F10 &kp F11
+                &none   &kp LG(A)   &none   &none       &none       &kp RCTRL   &kp LCTRL   &none   &kp LCTRL   &none   &kp RIGHT_BRACKET       &kp BACKSLASH       &kp F12 &trans
+                &none   &kp LG(Z)   &none   &kp LG(C)   &kp LG(V)   &kp RSHIFT  &none       &none   &kp LSHIFT  &none   &kp LS(RIGHT_BRACKET)   &kp LS(BACKSLASH)   &trans  &trans
+                &none   &trans      &none   &none       &none       &none       &none       &none   &none       &none   &none                   &none               &none   &none
 #if defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
 &trans  &trans
 #endif
@@ -400,7 +378,26 @@
 #if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &trans
 #endif
-            >;
+              >;
+        };
+
+        layer_BT {
+            bindings = <
+                &none   &none   &none   &none           &none   &none                            &none  &none  &none  &none  &none  &none
+                &none   &none   &none   &out OUT_BLE    &bt0    &bt BT_SEL 0                     &none  &none  &none  &none  &none  &none
+                &none   &none   &none   &out OUT_USB    &bt1    &bt BT_SEL 1  &none       &none  &none  &none  &none  &none  &none  &none
+                &none   &none   &none   &studio_unlock  &bt2    &bt BT_SEL 2  &bt BT_NXT  &none  &none  &none  &none  &none  &none  &none
+                &none   &none   &none   &none           &none   &none         &none       &none  &none  &none  &none  &none  &none  &none
+#if defined(TORABO_TSUKI_LP_KDK_MOUSE_CLICK)
+&trans  &trans
+#endif
+#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
+&trans &trans &trans &trans &trans
+#endif
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+&trans
+#endif
+              >;
         };
 
         layer_8 {
