@@ -71,6 +71,10 @@ LED エクステンダーの 3 色 LED は、右側と同じように左側の�
 | `layer_function` | 横スクロール | 約 20 ノッチ |
 
 * その他の層は、下の層の割り当てになります
+* スクロール (縦・横) は向きを逆にし、速さを半分にしています (`split-input-hires-dial-scroll`)。
+  表の「1 回転あたり」はこの半分になります
+* スクロールの速さは DYA Studio の Trackball タブの `dial` で変えられます (初期値 1/2)。
+  Mac と Windows の両方の層に効きます
 * 回転の割り当ては DYA Studio では変えられません。`config/keymap.keymap` の末尾の `sensor-bindings` を
   直して再ビルドします。押し込みは `layer_mac` などで中クリックで、DYA Studio で変えられます
 * macOS は滑らかなスクロールに対応しないので、`layer_mac` は間引いています

@@ -13,14 +13,14 @@ include:
   # split-input-hires-dial を付ける。
   # 左の 4 方向スイッチは 180 度回して付けるので kscan-4-direction-switch-rotate180 で読み替える。
   # snippet の順序: wakeup と rotate180 は kscan-4-direction-switch の後、kdk-mouse-click は led-plus の後、
-  # split-input-hires-dial-no-radial は split-input-hires-dial の後
+  # split-input-hires-dial-no-radial と split-input-hires-dial-scroll は split-input-hires-dial の後
   - board: bmp_boost
     shield: torabo_tsuki_lp_left
     snippet: "studio-rpc-usb-uart kscan-4-direction-switch kscan-4-direction-switch-wakeup kscan-4-direction-switch-rotate180 kdk-mouse-click-peripheral led-plus led-extender hires-dial-led-extender"
     artifact-name: left_peripheral_modules
   - board: bmp_boost
     shield: torabo_tsuki_lp_right
-    snippet: "studio-rpc-usb-uart split-central input-trackball input-listener led-plus kdk-mouse-click led-extender kscan-4-direction-switch-central split-input-hires-dial split-input-hires-dial-no-radial"
+    snippet: "studio-rpc-usb-uart split-central input-trackball input-listener led-plus kdk-mouse-click led-extender kscan-4-direction-switch-central split-input-hires-dial split-input-hires-dial-no-radial split-input-hires-dial-scroll"
     artifact-name: right_central_modules
   # モジュールを外した状態の予備 (標準構成)。左右セットで書き込むこと
   - board: bmp_boost
